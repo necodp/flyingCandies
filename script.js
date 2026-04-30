@@ -235,7 +235,7 @@ function shoot(e) {
     transitioning = true;
 
     var angle = getAngle(tongueX, tongueY, clickX, clickY);
-    var height = getHeight(tongueX, tongueY, clickX, clickY) / 1.2;
+    var height = getHeight(tongueX, tongueY, clickX, clickY) / 1.0;
 
     if (angle > 0 && angle < 180) {
         player.classList.add('is-shooting-down');

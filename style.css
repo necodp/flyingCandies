@@ -1376,7 +1376,7 @@ body.dark {
     align-items: center;
     position: relative;
     width: 300px;
-    transform: scale(1.2) translateY(20px);
+    transform: scale(1.0) translateY(20px);
     transform-origin: bottom center;
 }
 
