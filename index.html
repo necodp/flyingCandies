@@ -66,13 +66,14 @@
 
 
     <div class="screen menu">
-        <img src="assets/logo.png" alt="Catch the Flying Candy Logo" class="game-logo">
+        <div class="menu-top">
+            <img src="assets/logo.png" alt="Catch the Flying Candy Logo" class="game-logo">
+            <div class="best-score-display">Best: <span class="js-best">0</span></div>
+        </div>
         <a href="#" class="btn play" onClick="play()">
             <span class="text">Play</span>
-            <br>
-            <span>Best: <span class="js-best">0</span></span>
         </a>
-        <a href="#" class="btn" onClick="settings()">Settings</a>
+        <img src="assets/Settings_button.svg" class="settings-icon-btn" onClick="settings()" alt="Settings">
     </div>
 
     <div class="screen game">
