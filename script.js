@@ -332,6 +332,7 @@ function getRandomPath(lanes) {
 }
 
 function peep() {
+    // Modify the values below (min, max in ms) to change how long candies stay visible on screen
     const time = getRandomTime(600, 1200);
     const path = getRandomPath(paths);
     path.classList.add('is-active');
