@@ -1677,3 +1677,18 @@ body.dark {
     z-index: 9999;
     box-shadow: 0 0 4px rgba(255, 255, 255, 0.8); /* Optional glow */
 }
+
+/* Mobile Height Adjustments */
+@media (max-height: 700px) {
+    .game-logo {
+        max-height: 120px;
+        margin-bottom: 5px;
+    }
+    .best-score-display {
+        font-size: 1.2em;
+        margin-top: 5px;
+    }
+    .screen.menu .btn.play {
+        transform: translateY(20px);
+    }
+}
