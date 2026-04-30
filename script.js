@@ -265,6 +265,10 @@ function hit(e) {
     path.classList.add('is-hidden');
     hidden.push(id);
 
+    // TRIGGER EXPLOSION: Get coordinates and fire particles
+    var touch = getTouch(e);
+    createExplosion(touch.x, touch.y);
+
     // Show dead fly on tongue
     //deadFly.classList.add('is-active');
     // console.log('show dead fly');
@@ -384,5 +388,47 @@ function getTouch(e) {
             x: e.clientX,
             y: e.clientY
         }
+    }
+}
+
+// --- PARTICLE EXPLOSION EFFECT ---
+// ADDED: Particle explosion generation function
+function createExplosion(x, y) {
+    // ADJUSTMENT PARAMETERS:
+    const particleCount = 12; // ADJUST: Number of particles per explosion
+    const colors = ['#FF1493', '#00FFFF', '#FFD700', '#7FFF00', '#FF4500', '#9370DB']; // ADJUST: Particle colors
+
+    for (let i = 0; i < particleCount; i++) {
+        let particle = document.createElement('div');
+        particle.className = 'candy-particle';
+        document.body.appendChild(particle);
+
+        let color = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.background = color;
+
+        // ADJUST: the 120 value controls the explosion radius (distance particles travel)
+        let destinationX = (Math.random() - 0.5) * 120;
+        let destinationY = (Math.random() - 0.5) * 120;
+        
+        // Start position
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+
+        // Animate using Web Animations API for speed and quick decay
+        particle.animate([
+            { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+            { transform: `translate(${destinationX}px, ${destinationY}px) scale(0)`, opacity: 0 }
+        ], {
+            // ADJUST: duration controls how fast the explosion decays (in milliseconds)
+            duration: Math.random() * 200 + 200, 
+            easing: 'cubic-bezier(0, .9, .57, 1)', // fast start, slow end
+            delay: 0,
+            fill: 'forwards'
+        });
+
+        // Cleanup particle
+        setTimeout(() => {
+            particle.remove();
+        }, 400);
     }
 }

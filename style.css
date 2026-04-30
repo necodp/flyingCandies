@@ -1665,3 +1665,15 @@ body.dark {
 .screen.menu .btn.play {
     transform: translateY(-20px);
 }
+
+/* --- PARTICLE EXPLOSION STYLES --- */
+/* ADDED: Base styles for the explosion particles */
+.candy-particle {
+    position: absolute;
+    width: 8px; /* ADJUST: particle width */
+    height: 8px; /* ADJUST: particle height */
+    border-radius: 50%; /* Make them circular */
+    pointer-events: none; /* Let clicks pass through */
+    z-index: 9999;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.8); /* Optional glow */
+}
